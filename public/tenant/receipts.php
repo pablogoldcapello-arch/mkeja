@@ -24,6 +24,7 @@ $query = "SELECT p.*, i.amount_due, i.due_date, un.unit_number,
           JOIN properties p ON un.property_id = p.id
           WHERE t.user_id = ?
           ORDER BY p.payment_date DESC";
+
 $stmt = $db->prepare($query);
 $stmt->execute([$user_id]);
 $payments = $stmt->fetchAll(PDO::FETCH_ASSOC);

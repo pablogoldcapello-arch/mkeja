@@ -17,7 +17,7 @@ $query = "SELECT
     (SELECT COUNT(*) FROM units) as total_units,
     (SELECT COUNT(*) FROM tenants) as total_tenants,
     (SELECT COUNT(*) FROM invoices WHERE status = 'overdue') as overdue_invoices,
-    (SELECT COUNT(*) FROM invoices WHERE status = 'paid' AND MONTH(payment_date) = MONTH(CURRENT_DATE())) as paid_this_month,
+    (SELECT COUNT(*) FROM payments WHERE status = 'paid' AND MONTH(payment_date) = MONTH(CURRENT_DATE())) as paid_this_month,
     (SELECT SUM(amount) FROM payments WHERE status = 'completed' AND MONTH(payment_date) = MONTH(CURRENT_DATE())) as monthly_revenue";
 
 $stmt = $db->prepare($query);
