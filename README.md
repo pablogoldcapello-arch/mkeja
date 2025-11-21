@@ -1,108 +1,113 @@
-Mkeja Property Management System
+🏡 Mkeja Property Management System
+✨ Overview
 
-A simple vanilla PHP web application for property management, handling rent statements, payments, and property expenses. Designed to run on shared hosting or any standard PHP/MySQL environment.
+Mkeja is a simple, yet powerful, vanilla PHP web application designed to streamline property management tasks. It's built for reliability and ease of deployment, running perfectly on shared hosting or any standard PHP/MySQL environment.
 
-Project Structure
-mkeja/
-│
-├─ cron/              # Scheduled scripts (cron jobs)
-├─ public/            # Public-facing files (index.php, CSS, JS, assets)
-├─ sql/               # Database dump (mkeja.sql)
-├─ src/               # PHP source code, classes, and helpers
+The system helps property owners and managers efficiently handle:
 
+🧾 Rent Statements & Invoicing: Automated generation and printing.
 
-index.php is located in public/ and serves as the app entry point.
+Payment Tracking: Recording and tracking rent and other payments.
 
-cron/ contains scripts that should be run periodically via Cron Jobs.
+Expense Management: Logging and calculating property expenses and commissions.
 
-sql/mkeja.sql contains the database schema and initial data.
+💻 Technical Requirements
 
-src/ contains backend PHP logic, classes, and configuration files.
+Mkeja is designed to be lightweight and accessible:
 
-Requirements
+PHP: Version 7.4+
 
-PHP 7.4+ (check with your hosting provider)
+Database: MySQL 5.7+
 
-MySQL 5.7+
+Environment: Shared Hosting or VPS with PHP/MySQL support.
 
-Shared hosting or VPS with PHP and MySQL support
+Optional: Cron access for running scheduled maintenance scripts.
 
-Optional: Cron access for scheduled scripts
+🚀 Installation & Deployment Guide
 
-Installation / Deployment
+This guide assumes you have access to a hosting cPanel or equivalent file system and database manager (like phpMyAdmin).
 
-Upload Files
+1. Upload Files
+For maximum security (highly recommended):
 
-Upload the contents of the public/ folder to your public_html folder (or web root).
+Upload the contents of the public/ folder to your web root (e.g., public_html).
 
-Upload src/ and cron/ folders one level above public_html (recommended) for security.
+Upload the src/ and cron/ folders one level above your web root.
 
-Create Database
+2. Create Database & User
+Log in to your hosting control panel (cPanel) and navigate to MySQL Databases.
 
-Log in to your hosting cPanel → MySQL Databases.
+Create a new database (e.g., mykejaco_mykeja).
 
-Create a database (e.g., mykejaco_mykeja).
+Create a new database user (e.g., mykejaco_admin) and assign ALL PRIVILEGES to the database.
 
-Create a database user (e.g., mykejaco_admin) and assign all privileges to the database.
+3. Import SQL Schema
+Open phpMyAdmin and select the database you just created.
 
-Import SQL
+Click Import and choose the sql/mkeja.sql file.
 
-Open phpMyAdmin, select your database, click Import, and choose sql/mkeja.sql.
+Note: If importing on shared hosting, it's often necessary to remove any CREATE DATABASE commands from the .sql file first.
 
-Note: Remove CREATE DATABASE commands if importing on shared hosting.
+4. Update Database Configuration
+Locate and open the configuration file inside the src/ folder. Update the connection details:
 
-Update Database Config
-
-Open your configuration file in src/ and update credentials:
+PHP
 
 private $host = 'localhost';
-private $db_name = 'your_database_name';
-private $username = 'your_database_user';
-private $password = 'your_password';
+private $db_name = 'mkeja'; 
 
+private $username = 'root'; 
 
-Adjust File Permissions
+private $password = ''; 
+
+5. Adjust File Permissions
+Set these permissions for optimal security and function:
 
 Folders: 755
 
 Files: 644
 
-Writable directories (uploads, cache): 775
+Writable Directories (e.g., uploads, cache folders if they exist): 775
 
-Cron Jobs (Optional)
+6. Cron Jobs (Optional)
+Set up scheduled tasks for automated billing/reminders if you uploaded scripts to the cron/ folder.
 
-If you have scheduled scripts in cron/, add them in cPanel → Cron Jobs:
+In cPanel, go to Cron Jobs.
+
+Add a new cron job pointing to your scripts:
+
+Bash
 
 php /home/username/cron/yourcron.php
+(Replace /home/username/ with your actual home directory path.)
 
+📂 Project Structure
+
+mkeja/
+│
+├─ cron/              # ⚙️ Scheduled scripts (run via Cron Jobs)
+├─ public/            # 🌐 Web Root (index.php, CSS, JS, assets)
+├─ sql/               # 💾 Database dump (mkeja.sql)
+├─ src/               # 🧠 Backend PHP logic, classes, and config
+public/index.php: The application's main entry point.
+
+sql/mkeja.sql: Contains the full database schema and initial data.
+
+🔒 Important Security Notes
+
+Access Control: Crucially, ensure src/ and cron/ are not publicly accessible via the web. The deployment steps above facilitate this by placing them outside the web root.
+
+Error Reporting: Disable PHP error reporting in production. Only enable it during active development/debugging.
+
+SSL: HTTPS is strongly recommended ([suspicious link removed]) for secure access and data transmission.
+
+🙋 Usage & Support
 Usage
+Access your application: localhost/mkeja/public/index.php
 
-Access your app via https://yourdomain.com/
+Log in with the credentials set up in the database.
 
-Log in with the appropriate user (set in the database).
-
-Manage properties, invoices, rent statements, and payments from the dashboard.
-
-Features
-
-Generate and print rent invoices with payment details
-
-Track commercial and residential property units
-
-Calculate total rent, property expenses, and commissions
-
-Bank and mobile payment details integration
-
-Cron scripts for automated property and rent tasks
-
-Notes
-
-Ensure src/ and cron/ folders are not publicly accessible for security.
-
-Enable error reporting only during development; disable in production.
-
-SSL is recommended for secure access (https://yourdomain.com).
+Start managing properties, issuing invoices, and tracking payments from your dashboard!
 
 Support
-
-For issues or setup help, check your hosting documentation or contact the project maintainer.
+For deployment issues or setup help, please consult your hosting provider's documentation or contact the project maintainer.
