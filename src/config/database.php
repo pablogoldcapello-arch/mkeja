@@ -5,6 +5,11 @@ class Database {
     private $db_name = "mkeja";
     private $username = "root";
     private $password = "";
+
+    // ##production
+    // private $db_name = "mykejaco_mykeja";
+    // private $username = "mykejaco_admin";
+    // private $password = ",RQ=}2LPKZ%tGOfk";
     public $conn;
 
     public function getConnection() {
