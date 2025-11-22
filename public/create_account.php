@@ -61,6 +61,7 @@ if($_POST){
                     <input type="phone" id="phone" name="phone" required>
                 </div>
                 <div class="form-group">
+                    <!-- FIX ME: this is to be  drop down of roles -->
                     <label for="role">Role</label>
                     <input type="role" id="role" name="role" required>
                 </div>
