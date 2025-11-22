@@ -61,6 +61,9 @@ if ($_POST) {
                 
                 <button type="submit" class="btn btn-primary btn-full">Login</button>
             </form>
+            <div>
+                <p>Don't have an account  create an account <strong><a href="create_account.php">Create Account</a></strong> </p>
+            </div>
             
             <div class="demo-accounts">
                 <h3>Demo Accounts:</h3>
